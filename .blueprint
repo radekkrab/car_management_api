@@ -1,0 +1,34 @@
+created:
+    - app/Http/Controllers/CarBrandController.php
+    - app/Http/Controllers/CarModelController.php
+    - app/Http/Controllers/CarController.php
+    - database/factories/CarBrandFactory.php
+    - database/factories/CarModelFactory.php
+    - database/factories/CarFactory.php
+    - database/migrations/2025_08_21_072447_create_car_brands_table.php
+    - database/migrations/2025_08_21_072448_create_car_models_table.php
+    - database/migrations/2025_08_21_072449_create_cars_table.php
+    - app/Models/CarBrand.php
+    - app/Models/CarModel.php
+    - app/Models/Car.php
+    - tests/Feature/Http/Controllers/CarBrandControllerTest.php
+    - tests/Feature/Http/Controllers/CarModelControllerTest.php
+    - tests/Feature/Http/Controllers/CarControllerTest.php
+    - app/Http/Requests/CarBrandStoreRequest.php
+    - app/Http/Requests/CarBrandUpdateRequest.php
+    - app/Http/Requests/CarModelStoreRequest.php
+    - app/Http/Requests/CarModelUpdateRequest.php
+    - app/Http/Requests/CarStoreRequest.php
+    - app/Http/Requests/CarUpdateRequest.php
+    - app/Http/Resources/CarBrandCollection.php
+    - app/Http/Resources/CarBrandResource.php
+    - app/Http/Resources/CarModelCollection.php
+    - app/Http/Resources/CarModelResource.php
+    - app/Http/Resources/CarCollection.php
+    - app/Http/Resources/CarResource.php
+updated:
+    - routes/api.php
+models:
+    CarBrand: { name: string, relationships: { hasMany: CarModel } }
+    CarModel: { name: string, car_brand_id: id, relationships: { belongsTo: CarBrand, hasMany: Car } }
+    Car: { car_brand_id: id, car_model_id: id, year: 'integer nullable', mileage: 'integer nullable', color: 'string nullable', relationships: { belongsTo: CarModel } }

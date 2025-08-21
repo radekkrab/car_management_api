@@ -1,0 +1,32 @@
+models:
+  CarBrand:
+    name: string
+    relationships:
+      hasMany: CarModel
+
+  CarModel:
+    name: string
+    car_brand_id: id
+    relationships:
+      belongsTo: CarBrand
+      hasMany: Car
+
+  Car:
+    car_brand_id: id
+    car_model_id: id
+    year: integer nullable
+    mileage: integer nullable
+    color: string nullable
+    relationships:
+      belongsTo: CarModel
+
+controllers:
+  CarBrand:
+    resource: api
+
+  CarModel:
+    resource: api
+
+  Car:
+    resource: api
+
